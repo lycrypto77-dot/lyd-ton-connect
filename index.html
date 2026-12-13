@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LYD Miner - ربط المحفظة</title>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 15px;
+    }
+    .panel {
+      max-width: 400px;
+      margin: auto;
+      padding: 25px;
+      background: #1d293b;
+      border-radius: 16px;
+    }
+    button {
+      margin: 20px auto;
+    }
+    #status {
+      overflow-wrap: anywhere;
+      color: #9ee6bd;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>LYD Miner</h2>
+    <p>اربط محفظة TON الخاصة بك</p>
+    <div id="ton-connect"></div>
+    <p id="status">المحفظة غير متصلة</p>
+  </div>
+
+  <script>
+    const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+      manifestUrl: 'https://lycrypto77-dot.github.io/lyd-ton-connect/tonconnect-manifest.json',
+      buttonRootId: 'ton-connect'
+    });
+
+    tonConnectUI.onStatusChange(wallet => {
+      const status = document.getElementById('status');
+      if (wallet) {
+        status.textContent = 'تم الاتصال بالمحفظة: ' +
+          wallet.account.address;
+      } else {
+        status.textContent = 'المحفظة غير متصلة';
+      }
+    });
+  </script>
+</body>
+</html>
